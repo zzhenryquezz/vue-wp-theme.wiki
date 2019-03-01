@@ -41,3 +41,18 @@ function myCustomEndpoint(){
     console.log(posts);
 };
 ```     
+## Loop Args
+
+Parameter     | Value
+------------- | -------------
+route         | **string:** First parameter of endpost: __default:__ posts - [See All Parameter Routes](http://www.google.fr/)
+per_Page      | **int:** Number of Posts to receve
+
+## EndPoint
+This is how is moutend the endPoint of $GetPosts Loop
+```
+let endPoint = http://siteName/wp-json/v2/ + route + endline + filters;
+```
+So if you wnat you can ignore the filter and routes and use just the endline.
+
+The siteName json is get automaticly by the wp_localize_script();
