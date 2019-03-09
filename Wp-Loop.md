@@ -7,46 +7,39 @@ You can use the loop without vue.js too, just import the **index.js** file of th
 
 But remember to change the variable 'siteName' of the file because if you don't get the data with the WordPress files you can't get the loop to work, just change to 'http://yoursitename//wp-json/wp/v2/' and should resolve this issue.
 ## Examples of usage:
-
+> See the component example: [Click here to see](https://github.com/zzhenryquezz/vue-wp-theme/blob/master/src/components/pages/HomePage.vue) 
 ### Loop of Posts
 1. Default Use
 ```
-function myCustomDeafultLoop(){
+export default {
+  data() {
+    return {
+      posts: [],
+    };
+  },
+  created: function(){
     let args = {
         route: "posts",
         filters: {
         per_page: 5,
         order: 'asc'
     }
-    let posts = this.$get_posts(args);
-
-    <!-- see the results in console -->
-    console.log(posts);
-    };
+    this.$get_posts(args).then( (posts) => {
+        this.posts = posts;
+ 
+        <!-- see the results in console -->
+        console.log(this.posts);
+  };
+ }
 }
 
 ```
-
-
-
-
-2. Using custom Endpoint:
-```     
-function myCustomEndpoint(){
-    let args = {}
-    let endipoint = '';
-    let posts = this.$get_posts(args, endipoint);
-
-    <!-- see the results in consol -->
-    console.log(posts);
-};
-```     
 ## Loop Args
 
 Parameter     | Value
 ------------- | -------------
-route         | **string:** First parameter of endpost: __default:__ posts - [See All Parameter Routes](http://www.google.fr/)
-per_Page      | **int:** Number of Posts to receve
+route         | **string:** First parameter of endpoint: __default:__ posts - [See All Parameter Routes](http://www.google.fr/)
+filters      | whenever variable that you want Ex: ?per_page=5, ?order=asc
 
 ## EndPoint
 This is how is moutend the endPoint of $GetPosts Loop
