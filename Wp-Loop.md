@@ -42,10 +42,28 @@ route         | **string:** First parameter of endpoint: __default:__ posts - [S
 filters      | whenever variable that you want Ex: ?per_page=5, ?order=asc
 
 ## EndPoint
-This is how is moutend the endPoint of $GetPosts Loop
+This is how is mounted the endPoint of function in /src/wp-rest-loop/GetPosts.js
 ```
-let endPoint = http://siteName/wp-json/v2/ + route + endline + filters;
+set_filters(args){
+
+    let endPoint = this.siteName;
+    
+    if (args.route !== undefined) {
+      endPoint += args.route;
+    }
+
+    if(args.filters !== undefined){
+      Object.keys(args.filters).forEach( arg => {
+        if (arg !== undefined) {
+          endPoint += `?${arg}=${args.filters[arg]}`;
+        }
+      });
+    }
+
+    this.endPoint = endPoint;
+
+  }
 ```
-So if you wnat you can ignore the filter and routes and use just the endline.
+So you can ignore the filter and use just the routes if you want.
 
 The siteName json is get automaticly by the wp_localize_script();
